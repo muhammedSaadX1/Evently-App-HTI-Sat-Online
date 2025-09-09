@@ -109,4 +109,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get add_event => 'Add Event';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get sports => 'Sports';
+
+  @override
+  String get birthday => 'Birthday';
+
+  @override
+  String get meeting => 'Meeting';
+
+  @override
+  String get gaming => 'Gaming';
+
+  @override
+  String get eating => 'Eating';
+
+  @override
+  String get holiday => 'Holiday';
+
+  @override
+  String get workshop => 'WorkShop';
+
+  @override
+  String get bookclub => 'BookClub';
+
+  @override
+  String get exhibition => 'exhibition';
 }

@@ -2,9 +2,12 @@ import 'package:evently_hti_sun/core/resources/assets_manager.dart';
 import 'package:evently_hti_sun/core/resources/colors_manager.dart';
 import 'package:evently_hti_sun/features/main_layout/profile/drop_down_menu_item.dart';
 import 'package:evently_hti_sun/l10n/app_localizations.dart';
+import 'package:evently_hti_sun/providers/language_provider.dart';
+import 'package:evently_hti_sun/providers/theme_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 
 class ProfileTab extends StatelessWidget {
   ProfileTab({super.key});
@@ -14,6 +17,8 @@ class ProfileTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     appLocalizations = AppLocalizations.of(context);
+    var themeProvider = Provider.of<ThemeProvider>(context);
+    var languageProvider = Provider.of<LanguageProvider>(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,14 +68,26 @@ class ProfileTab extends StatelessWidget {
         ),
         SizedBox(height: 24.h),
         DropDownMenuItem(
+          onChange: (newTheme) {
+            themeProvider.changeAppTheme(
+              newTheme == appLocalizations!.light ? ThemeMode.light : ThemeMode.dark,
+            );
+          },
           label: appLocalizations!.theme,
-          selectedItem: appLocalizations!.light,
+          selectedItem:
+              themeProvider.isDarkEnabled
+                  ? appLocalizations!.dark
+                  : appLocalizations!.light,
+
           menuItems: [appLocalizations!.light, appLocalizations!.dark],
         ),
         SizedBox(height: 16.h),
         DropDownMenuItem(
-          label: "English",
-          selectedItem: "Language",
+          onChange: (newLang) {
+            languageProvider.changeAppLang(newLang == "English" ? "en" : "ar");
+          },
+          label: "Language",
+          selectedItem: languageProvider.isEnglishEnabled ? "English": "Arabic",
           menuItems: ["English", "Arabic"],
         ),
         Spacer(flex: 6),

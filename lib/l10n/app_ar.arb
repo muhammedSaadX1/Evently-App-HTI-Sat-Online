@@ -32,7 +32,18 @@
   "choose_date": "اختر التاريخ",
   "event_time": "وقت الفعالية",
   "choose_time": "اختر الوقت",
-  "add_event": "أضف الفعالية"
+  "add_event": "أضف الفعالية",
+    "all": "الكل",
+    "sports": "الرياضة",
+    "birthday": "عيد ميلاد",
+    "meeting": "اجتماع",
+    "gaming": "الألعاب",
+    "eating": "الطعام",
+    "holiday": "عطلة",
+    "workshop": "ورشة عمل",
+    "bookclub": "نادي الكتاب",
+    "exhibition": "معرض"
+
 
 
 }

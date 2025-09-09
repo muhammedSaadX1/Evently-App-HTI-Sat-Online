@@ -41,7 +41,7 @@ class FavouriteTab extends StatelessWidget {
                   itemBuilder:
                       (context, index) => EventItem(
                         event: EventModel(
-                          category: CategoryModel.categoriesWithAll[3],
+                          category: CategoryModel.getCategoriesWithAll(context)[3],
                           title: "Meeting for Updating The Development Method ",
                           description:
                               "Meeting for Updating The Development Method ",

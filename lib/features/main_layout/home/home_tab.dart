@@ -77,7 +77,7 @@ class _HomeTabState extends State<HomeTab> {
                 ),
                 SizedBox(height: 12.h),
                 CustomTabBar(
-                  categories: CategoryModel.categoriesWithAll,
+                  categories: CategoryModel.getCategoriesWithAll(context),
                   selectedBgColor: ColorsManager.white,
                   selectedFgColor: ColorsManager.blue,
                   unSelectedBgColor: Colors.transparent,
@@ -97,7 +97,7 @@ class _HomeTabState extends State<HomeTab> {
                 (context, index) => EventItem(
 
                   event: EventModel(
-                    category: CategoryModel.categoriesWithAll[3],
+                    category: CategoryModel.getCategoriesWithAll(context)[3],
                     title: "Meeting for Updating The Development Method",
                     description: "Meeting for Updating The Development Method ",
                     dateTime: DateTime.now(),

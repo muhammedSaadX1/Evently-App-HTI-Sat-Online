@@ -56,7 +56,7 @@ class _CreateEventState extends State<CreateEvent> {
               ),
               SizedBox(height: 16.h),
               CustomTabBar(
-                categories: CategoryModel.categories,
+                categories: CategoryModel.getCategories(context),
                 selectedBgColor: ColorsManager.blue,
                 selectedFgColor: ColorsManager.white,
                 unSelectedBgColor: Colors.transparent,

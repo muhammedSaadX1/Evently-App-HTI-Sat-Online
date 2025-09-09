@@ -32,6 +32,16 @@
 "choose_date": "Choose Date",
 "event_time": "Event Time",
 "choose_time": "Choose Time",
-"add_event": "Add Event"
+"add_event": "Add Event",
+"all": "All",
+"sports": "Sports",
+"birthday": "Birthday",
+"meeting": "Meeting",
+"gaming": "Gaming",
+"eating": "Eating",
+"holiday": "Holiday",
+"workshop": "WorkShop",
+"bookclub": "BookClub",
+"exhibition": "exhibition"
 
 }

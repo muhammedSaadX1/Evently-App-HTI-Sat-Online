@@ -5,10 +5,11 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../core/resources/colors_manager.dart';
 
 class DropDownMenuItem extends StatelessWidget {
-  const DropDownMenuItem({super.key, required this.label, required this.menuItems, required this.selectedItem});
+  const DropDownMenuItem({super.key, required this.label, required this.menuItems, required this.selectedItem, required this.onChange});
   final String label;
   final List<String>menuItems;
   final String selectedItem;
+  final void Function(String?) onChange;
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +47,7 @@ class DropDownMenuItem extends StatelessWidget {
                       child: Text(value),
                     );
                   }).toList(),
-                  onChanged: (_) {},
+                  onChanged: onChange,
                 ),
               ],
             ),
