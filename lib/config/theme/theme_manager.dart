@@ -8,7 +8,9 @@ class ThemeManager {
    dividerColor: ColorsManager.white,
     useMaterial3: false,
     primaryColor: ColorsManager.blue,
-
+    iconTheme: IconThemeData(
+      color: ColorsManager.white
+    ),
     appBarTheme: AppBarTheme(
       backgroundColor: ColorsManager.whiteBlue,
       foregroundColor: ColorsManager.blue,
@@ -118,7 +120,9 @@ class ThemeManager {
   static final ThemeData dark = ThemeData(
     dividerColor: ColorsManager.darkBlue,
 
-
+    iconTheme: IconThemeData(
+        color: ColorsManager.ofWhite
+    ),
     useMaterial3: false,
     primaryColor: ColorsManager.darkBlue,
     appBarTheme: AppBarTheme(

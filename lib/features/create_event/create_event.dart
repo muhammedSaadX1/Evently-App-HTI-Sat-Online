@@ -1,3 +1,4 @@
+import 'package:evently_hti_sun/core/extensions/date_time_ex.dart';
 import 'package:evently_hti_sun/core/resources/assets_manager.dart';
 import 'package:evently_hti_sun/core/resources/colors_manager.dart';
 import 'package:evently_hti_sun/core/widgets/custom_elevated_button.dart';
@@ -6,9 +7,12 @@ import 'package:evently_hti_sun/core/widgets/custom_text_button.dart';
 import 'package:evently_hti_sun/core/widgets/custom_text_form_field.dart';
 import 'package:evently_hti_sun/l10n/app_localizations.dart';
 import 'package:evently_hti_sun/models/category_model.dart';
+import 'package:evently_hti_sun/providers/theme_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 class CreateEvent extends StatefulWidget {
   const CreateEvent({super.key});
@@ -21,6 +25,8 @@ class _CreateEventState extends State<CreateEvent> {
   late TextEditingController _titleController;
   late TextEditingController _descriptionController;
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  DateTime selectedData = DateTime.now();
+  TimeOfDay selectedTime = TimeOfDay.now();
 
   @override
   void initState() {
@@ -41,6 +47,7 @@ class _CreateEventState extends State<CreateEvent> {
   @override
   Widget build(BuildContext context) {
     var appLocalizations = AppLocalizations.of(context);
+    ThemeProvider themeProvider = Provider.of<ThemeProvider>(context);
     return Scaffold(
       appBar: AppBar(title: Text(appLocalizations!.create_event)),
       body: Padding(
@@ -63,7 +70,10 @@ class _CreateEventState extends State<CreateEvent> {
                 unSelectedFgColor: ColorsManager.blue,
               ),
               SizedBox(height: 16.h),
-              Text(appLocalizations!.title, style: Theme.of(context).textTheme.titleSmall),
+              Text(
+                appLocalizations!.title,
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
               SizedBox(height: 8.h),
               CustomTextFormField(
                 labelText: appLocalizations.event_title,
@@ -99,49 +109,53 @@ class _CreateEventState extends State<CreateEvent> {
               SizedBox(height: 16.h),
               Row(
                 children: [
-                  Icon(Icons.date_range_outlined),
+                  Icon(
+                    Icons.date_range_outlined,
+                    color:
+                        themeProvider.isDarkEnabled
+                            ? ColorsManager.ofWhite
+                            : ColorsManager.black,
+                  ),
                   SizedBox(width: 4.w),
                   Text(
-                    appLocalizations.event_date,
+                    selectedData.toFormattedDate,
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                   Spacer(),
                   CustomTextButton(
                     text: appLocalizations.choose_date,
-                    onTap: () {
-                      showDatePicker(
-                        context: context,
-                        firstDate: DateTime.now(),
-                        lastDate: DateTime.now().add(Duration(days: 365)),
-                      );
-                    },
+                    onTap: _selectEventData,
                   ),
                 ],
               ),
               SizedBox(height: 16.h),
               Row(
                 children: [
-                  Icon(Icons.access_time_outlined),
+                  Icon(
+                    Icons.access_time_outlined,
+                    color:
+                        themeProvider.isDarkEnabled
+                            ? ColorsManager.ofWhite
+                            : ColorsManager.black,
+                  ),
                   SizedBox(width: 4.w),
                   Text(
-                   appLocalizations.event_time,
+                    selectedData.toFormattedTime,
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                   Spacer(),
                   CustomTextButton(
                     text: appLocalizations.choose_time,
-                    onTap: () {
-                      showTimePicker(
-                        context: context,
-                        initialTime: TimeOfDay.now(),
-                      );
-                    },
+                    onTap: _selectEventTime,
                   ),
                 ],
               ),
               SizedBox(height: 24.h),
 
-              CustomElevatedButton(text: appLocalizations.add_event, onPress:_addEvent),
+              CustomElevatedButton(
+                text: appLocalizations.add_event,
+                onPress: _addEvent,
+              ),
             ],
           ),
         ),
@@ -150,7 +164,37 @@ class _CreateEventState extends State<CreateEvent> {
   }
 
   void _addEvent() {
-    if(_formKey.currentState?.validate() == false) return;
+    if (_formKey.currentState?.validate() == false) return;
+  }
 
+  void _selectEventData() async {
+    selectedData =
+        await showDatePicker(
+          context: context,
+          firstDate: DateTime.now(),
+          lastDate: DateTime.now().add(Duration(days: 365)),
+        ) ??
+        selectedData;
+    selectedData = selectedData.copyWith(
+      hour: selectedTime.hour,
+      minute: selectedTime.minute,
+    );
+
+    /// 10 / 9 / 2025- 7 : 5 : 4 :
+    setState(() {});
+  }
+
+  void _selectEventTime() async {
+    selectedTime =
+        await (showTimePicker(
+          context: context,
+          initialTime: TimeOfDay.now(),
+        )) ??
+        selectedTime;
+    selectedData = selectedData.copyWith(
+      hour: selectedTime.hour,
+      minute: selectedTime.minute,
+    );
+    setState(() {});
   }
 }

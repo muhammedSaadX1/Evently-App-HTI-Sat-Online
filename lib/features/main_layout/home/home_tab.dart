@@ -5,9 +5,11 @@ import 'package:evently_hti_sun/core/widgets/event_item.dart' show EventItem;
 import 'package:evently_hti_sun/l10n/app_localizations.dart';
 import 'package:evently_hti_sun/models/category_model.dart';
 import 'package:evently_hti_sun/models/event_model.dart';
+import 'package:evently_hti_sun/providers/theme_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 
 class HomeTab extends StatefulWidget {
   const HomeTab({super.key});
@@ -21,6 +23,7 @@ class _HomeTabState extends State<HomeTab> {
 
   @override
   Widget build(BuildContext context) {
+    ThemeProvider themeProvider = Provider.of<ThemeProvider>(context);
     return Column(
       children: [
         Container(
@@ -53,7 +56,7 @@ class _HomeTabState extends State<HomeTab> {
                         ),
                         Row(
                           children: [
-                            Icon(Icons.location_on, color: Colors.white),
+                            Icon(Icons.location_on,),
                             Text(
                               "Cairo, Egypt",
                               style: Theme.of(context).textTheme.headlineSmall,
@@ -63,8 +66,9 @@ class _HomeTabState extends State<HomeTab> {
                       ],
                     ),
                     Spacer(),
-                    Icon(Icons.light_mode, color: Colors.white),
+                    Icon(Icons.light_mode, ),
                     Card(
+                      color: themeProvider.isDarkEnabled ? ColorsManager.ofWhite : ColorsManager.white,
                       child: Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: Text(
