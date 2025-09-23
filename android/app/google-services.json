@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "306392693721",
+    "project_id": "evently-hti-sat",
+    "storage_bucket": "evently-hti-sat.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:306392693721:android:c25b6eafa089dddbf5f7c8",
+        "android_client_info": {
+          "package_name": "com.example.evently_hti_sun"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASwDV9aA6FXGvli7W4Vl0kG5-Xx1Uh6NA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

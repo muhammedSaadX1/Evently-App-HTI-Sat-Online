@@ -1,11 +1,13 @@
 import 'package:evently_hti_sun/core/resources/assets_manager.dart';
 import 'package:evently_hti_sun/core/resources/colors_manager.dart';
 import 'package:evently_hti_sun/core/resources/routes_manager.dart';
+import 'package:evently_hti_sun/core/utils/ui_utils.dart';
 import 'package:evently_hti_sun/core/utils/validation_utils.dart';
 import 'package:evently_hti_sun/core/widgets/custom_elevated_button.dart';
 import 'package:evently_hti_sun/core/widgets/custom_text_button.dart';
 import 'package:evently_hti_sun/core/widgets/custom_text_form_field.dart';
 import 'package:evently_hti_sun/l10n/app_localizations.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -20,11 +22,15 @@ class RegisterScreen extends StatefulWidget {
 class _RegisterScreenState extends State<RegisterScreen> {
   bool securePassword = true;
   bool secureRePassword = true;
-  late TextEditingController nameController ;
+  late TextEditingController nameController;
+
   late TextEditingController emailController;
-  late TextEditingController passwordController ;
-  late TextEditingController rePasswordController ;
+  late TextEditingController passwordController;
+
+  late TextEditingController rePasswordController;
+
   var formKey = GlobalKey<FormState>();
+
   @override
   void initState() {
     // TODO: implement initState
@@ -58,7 +64,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Image.asset(ImageAssets.eventlyLogo, width: 136.w, height: 186.h),
+                Image.asset(
+                  ImageAssets.eventlyLogo,
+                  width: 136.w,
+                  height: 186.h,
+                ),
                 SizedBox(height: 24.h),
                 CustomTextFormField(
                   controller: nameController,
@@ -86,17 +96,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     }
                     return null;
                   },
-                  labelText:appLocalizations.email,
+                  labelText: appLocalizations.email,
                   prefixIcon: Icons.email_sharp,
                 ),
                 SizedBox(height: 16.h),
                 CustomTextFormField(
                   controller: passwordController,
                   validator: (input) {
-                    if(input == null || input.trim().isEmpty){
+                    if (input == null || input.trim().isEmpty) {
                       return "Password is required";
                     }
-                    if(input.length < 6){
+                    if (input.length < 6) {
                       return "Password must be at least 6 chars";
                     }
                     return null;
@@ -118,10 +128,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 CustomTextFormField(
                   controller: rePasswordController,
                   validator: (input) {
-                    if(input == null || input.trim().isEmpty){
+                    if (input == null || input.trim().isEmpty) {
                       return "Plz confirm password";
                     }
-                    if(input != passwordController.text){
+                    if (input != passwordController.text) {
                       return "Password doesn't match";
                     }
                     return null;
@@ -135,7 +145,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       setState(() {});
                     },
                     icon: Icon(
-                      secureRePassword ? Icons.visibility_off : Icons.visibility,
+                      secureRePassword
+                          ? Icons.visibility_off
+                          : Icons.visibility,
                     ),
                   ),
                 ),
@@ -144,16 +156,25 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   text: appLocalizations.create_account,
                   onPress: _createAccount,
                 ),
-                SizedBox(height: 16.h,),
+                SizedBox(height: 16.h),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text("${appLocalizations.already_have_account}? ", style: Theme.of(context).textTheme.titleSmall,),
-                    CustomTextButton(text: appLocalizations.login, onTap: (){
-                      Navigator.pushReplacementNamed(context, RoutesManager.login);
-                    })
+                    Text(
+                      "${appLocalizations.already_have_account}? ",
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                    CustomTextButton(
+                      text: appLocalizations.login,
+                      onTap: () {
+                        Navigator.pushReplacementNamed(
+                          context,
+                          RoutesManager.login,
+                        );
+                      },
+                    ),
                   ],
-                )
+                ),
               ],
             ),
           ),
@@ -162,9 +183,28 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 
-  void _createAccount() {
-    if(formKey.currentState?.validate() == false)return;
-    /// step1 -> check form is valid or not
-    print("email created successfully");
+  void _createAccount() async {
+    try {
+      if (formKey.currentState?.validate() == false) return;
+      UIUtils.showLoadingDialog(context);
+      var userCredential = await FirebaseAuth.instance
+          .createUserWithEmailAndPassword(
+            email: emailController.text,
+            password: passwordController.text,
+          );
+      UIUtils.hideDialog(context);
+      Navigator.pushReplacementNamed(context, RoutesManager.login);
+    } on FirebaseAuthException catch (exception) {
+      UIUtils.hideDialog(context);
+      if (exception.code == 'weak-password') {
+        UIUtils.showMessage(context, 'The password provided is too weak.');
+      } else if (exception.code == 'email-already-in-use') {
+        UIUtils.showMessage(context, 'Email already exist');
+
+      }
+    } catch (exception) {
+      UIUtils.hideDialog(context);
+      UIUtils.showMessage(context, 'Failed to register.');
+    }
   }
 }
